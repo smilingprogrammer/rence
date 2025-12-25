@@ -1,0 +1,16 @@
+type: prefect.deployments
+version: 1
+work_pool:
+  name: narrative-pool
+  work_queue_name: default
+  job_variables: {}
+deployments:
+  - name: nightly-generation
+    flow_name: narrative-system
+    entrypoint: infrastructure/prefect_flow.py:narrative_flow
+    parameters:
+      premise: "Automated nightly story drop"
+      target_length: 50000
+    schedule:
+      cron: "0 6 * * *"
+      timezone: "UTC"
